@@ -121,6 +121,8 @@ The goal is not just to predict concentrations, but to build a **transparent and
 
 Run `node --test tests/*.test.mjs` with Node.js 22. Tests exercise the existing inline JavaScript without a browser or network. See [initial model audit](docs/model-audit.md) and [PK equation, unit and evidence audit](docs/pk-model-evidence.md). They are not clinical validation. Versions 1 and 2 are historical educational prototypes.
 
+See also [numerical solver audit](docs/numerical-solver-audit.md) for independent reference comparisons and deferred numerical corrections.
+
 ## Limitations
 
 This is a research and portfolio prototype, not a validated clinical device.
