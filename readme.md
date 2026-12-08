@@ -8,7 +8,7 @@ This project investigates how pharmacokinetic model structure, covariates and si
 
 Research and education only. See [research scope and release gates](docs/research-scope.md). No external clinical validation has been performed; numerical verification and synthetic experiments are not clinical validation.
 
-[Public research landing page](https://goneyak.github.io/explainable-geriatric-digoxin-pk-simulator/). Until the research interface meets the release gates, the Pages artifact contains only this landing page. Historical simulators are retained in source control for reproducibility, not deployed as the product.
+[Research landing page](https://goneyak.github.io/explainable-geriatric-digoxin-pk-simulator/). The v1.0 release candidate adds a link to the research lab after the release checks pass. Historical simulators are retained in source control for reproducibility, not deployed as the product.
 
 ## Implemented research components
 
@@ -21,7 +21,7 @@ Research and education only. See [research scope and release gates](docs/researc
 | Published variability | Study-specific clearance IIV and proportional Gaussian observation model; explicit scale assumptions |
 | Bayesian inference and posterior predictive distributions | Deterministic quadrature on predefined synthetic fixtures; same-model calibration documented |
 | Repeated synthetic calibration | 600 same-model synthetic experiments; [results](docs/synthetic-calibration.md#executed-results-600-synthetic-experiments); no external validation |
-| Research-only interface | Candidate in lab/; browser and release checks required before public promotion |
+| Research-only interface | Five-view research lab; gated deployment candidate |
 
 ## Source and verification
 
@@ -38,6 +38,8 @@ Tests use invented mathematical fixtures and source-level execution. They do not
 ## Technical documentation
 
 - [Scope and release gates](docs/research-scope.md)
+- [Model card](docs/model-card.md)
+- [Release verification](docs/release-verification.md)
 - [Published model comparison](docs/published-model-comparison.md)
 - [Published variability and observation model](docs/published-variability.md)
 - [Synthetic Bayesian inference](docs/synthetic-bayesian-inference.md)

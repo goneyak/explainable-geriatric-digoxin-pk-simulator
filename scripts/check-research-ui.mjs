@@ -3,12 +3,13 @@ import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
-const allowed=new Set(['lab/index.html','lab/styles.css','lab/app.mjs','lab/view-model.mjs','src/models/hirai-2022.mjs','src/models/komatsu-2015.mjs','src/models/compare-published.mjs','src/models/published-variability.mjs','src/models/synthetic-posterior.mjs','results/synthetic-calibration-v1.json']);
+import {PUBLIC_FILES} from './build-research-site.mjs';
+const allowed=new Set(PUBLIC_FILES);
 const types={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',mjs:'text/javascript; charset=utf-8',json:'application/json'};
 const server=http.createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname.replace(/^\/research\//,'');
   if(!allowed.has(path)){res.writeHead(404);res.end();return;}
-  try{res.writeHead(200,{'Content-Type':types[path.split('.').at(-1)]});res.end(await readFile(new URL('../'+path,import.meta.url)));}
+  try{res.writeHead(200,{'Content-Type':types[path.split('.').at(-1)]});res.end(await readFile(new URL('../_site/'+path,import.meta.url)));}
   catch{res.writeHead(500);res.end();}
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -18,7 +19,11 @@ try{
   const context=await browser.newContext({viewport:{width:1280,height:900}});
   const page=await context.newPage();
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.goto('http://127.0.0.1:'+server.address().port+'/research/lab/index.html');
+  const base='http://127.0.0.1:'+server.address().port+'/research/';
+  await page.goto(base+'index.html');
+  assert.equal((await page.request.get(base+'version_3.html')).status(),404);
+  assert.equal((await page.request.get(base+'version_4.html')).status(),404);
+  await page.getByRole('link',{name:'Open the research lab'}).click();
   const ready=()=>page.locator('#panel[aria-busy="false"]').waitFor();
   await ready();assert.equal(await page.locator('#section-title').textContent(),'Population PK');
   assert.match(await page.locator('#panel').innerText(),/6\.20 L\/h/);
