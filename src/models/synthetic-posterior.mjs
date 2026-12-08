@@ -44,7 +44,7 @@ export function integrateStandardNormal(logLikelihood,{extent=8,steps=800}={}) {
     extent,steps,stepSize:h,summary:summarizeGrid(z,weights)};
 }
 
-function response(time,p,eta) {
+export function unitResponseAtEta(time,p,eta) {
   const cl=p.clOverF*Math.exp(eta);
   return oralUnitResponse(time,{...p,ke:cl/p.vOverF});
 }
@@ -56,7 +56,7 @@ export function syntheticExperiment(id, count=2, convention) {
   const p=hiraiParameters(f);
   const spec=variabilitySpec(MODEL,convention);
   const all=f.times.map((time,i)=>{
-    const latent=response(time,p,f.trueEta);
+    const latent=unitResponseAtEta(time,p,f.trueEta);
     return {time,latent,observed:syntheticObservation(latent,f.noise[i],MODEL)};
   });
   const training=all.slice(0,count),heldOut=all.slice(count);
@@ -64,14 +64,19 @@ export function syntheticExperiment(id, count=2, convention) {
 }
 
 export function inferSyntheticPosterior(id,count=2,{convention,extent=8,steps=800}={}) {
-  const experiment=syntheticExperiment(id,count,convention);
+  return inferExperiment(syntheticExperiment(id,count,convention),{extent,steps});
+}
+
+// Internal research primitive: used by the reproducible synthetic calibration harness.
+// The public interface must expose only predefined invented scenarios.
+export function inferExperiment(experiment,{extent=8,steps=800}={}) {
   const {p,spec,training}=experiment;
   const prior=integrateStandardNormal(()=>0,{extent,steps});
   const posterior=integrateStandardNormal(z=>{
     const eta=spec.etaSd*z;
     let logL=0;
     for(const o of training){
-      const pred=response(o.time,p,eta);
+      const pred=unitResponseAtEta(o.time,p,eta);
       if(!Number.isFinite(pred)||pred<=0)return -Infinity;
       const nll=observationNll(o.observed,pred,MODEL);
       if(!Number.isFinite(nll))return -Infinity;
@@ -116,7 +121,7 @@ export function predictSynthetic(result,time,distribution='posterior') {
   if(!['prior','posterior'].includes(distribution)||!Number.isFinite(time)||time<6||time>72)
     throw new RangeError('Use a predefined research time between 6 and 72 hours');
   const g=result[distribution],{p,spec}=result.experiment;
-  const means=g.eta.map(e=>response(time,p,e));
+  const means=g.eta.map(e=>unitResponseAtEta(time,p,e));
   if(means.some(m=>!Number.isFinite(m)||m<=0))throw new RangeError('Invalid predictive mean');
   const ordered=means.map((v,i)=>({v,w:g.weights[i]})).sort((a,b)=>a.v-b.v);
   const latent=summarizeGrid(ordered.map(o=>o.v),ordered.map(o=>o.w));
