@@ -1,4 +1,4 @@
-import {cp,mkdir,readdir,rm,stat} from 'node:fs/promises';
+import {cp,mkdir,readdir,lstat} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {dirname,join} from 'node:path';
 import assert from 'node:assert/strict';
@@ -16,7 +16,7 @@ export async function buildResearchSite(out=join(ROOT,'_site')){
   assert.equal((await readdir(out)).length,0,'Output directory must be empty');
   for(const file of PUBLIC_FILES){
     const from=join(ROOT,file),to=join(out,file);
-    assert.ok((await stat(from)).isFile(),file);
+    assert.ok((await lstat(from)).isFile(),file);
     await mkdir(dirname(to),{recursive:true});await cp(from,to);
   }
   async function walk(dir,prefix=''){
