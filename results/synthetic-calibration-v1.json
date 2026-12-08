@@ -1,0 +1,491 @@
+{
+  "protocol": "synthetic-calibration-v1",
+  "experiments": [
+    {
+      "id": "reference",
+      "repetitions": 300,
+      "seed": 20261208,
+      "convention": "eta-sd",
+      "steps": 400,
+      "maxEdgeMass": 9.73469975782291e-13,
+      "rankBins": [
+        25,
+        27,
+        32,
+        25,
+        36,
+        37,
+        22,
+        31,
+        36,
+        29
+      ],
+      "eta": {
+        "prior": {
+          "bias": -0.017515682650543565,
+          "rmse": 0.34928255181624446,
+          "coverage": {
+            "count": 283,
+            "n": 300,
+            "rate": 0.9433333333333334,
+            "lower": 0.9111340419775265,
+            "upper": 0.9643225235367101
+          },
+          "meanIntervalWidth": 1.3484799999999961
+        },
+        "posterior": {
+          "bias": -0.010610565112838,
+          "rmse": 0.33336406196861934,
+          "coverage": {
+            "count": 283,
+            "n": 300,
+            "rate": 0.9433333333333334,
+            "lower": 0.9111340419775265,
+            "upper": 0.9643225235367101
+          },
+          "meanIntervalWidth": 1.2692682666666661
+        }
+      },
+      "heldOutLatent": {
+        "prior": {
+          "bias": 0.00001515920667844736,
+          "rmse": 0.000274468401598547,
+          "coverage": {
+            "count": 283,
+            "n": 300,
+            "rate": 0.9433333333333334,
+            "lower": 0.9111340419775265,
+            "upper": 0.9643225235367101
+          }
+        },
+        "posterior": {
+          "bias": 0.000009349084240553716,
+          "rmse": 0.00026173035776862983,
+          "coverage": {
+            "count": 283,
+            "n": 300,
+            "rate": 0.9433333333333334,
+            "lower": 0.9111340419775265,
+            "upper": 0.9643225235367101
+          }
+        }
+      },
+      "heldOutObservation": {
+        "prior": {
+          "bias": 0.000013713208145496982,
+          "rmse": 0.000507141614079599,
+          "coverage": {
+            "count": 288,
+            "n": 300,
+            "rate": 0.96,
+            "lower": 0.9313957879613609,
+            "upper": 0.9769726785120573
+          }
+        },
+        "posterior": {
+          "bias": 0.000007903085707603324,
+          "rmse": 0.0004947718036145324,
+          "coverage": {
+            "count": 288,
+            "n": 300,
+            "rate": 0.96,
+            "lower": 0.9313957879613609,
+            "upper": 0.9769726785120573
+          }
+        }
+      }
+    },
+    {
+      "id": "lowerClearance",
+      "repetitions": 300,
+      "seed": 20261209,
+      "convention": "eta-sd",
+      "steps": 400,
+      "maxEdgeMass": 5.443008542549221e-13,
+      "rankBins": [
+        23,
+        37,
+        40,
+        30,
+        25,
+        23,
+        28,
+        25,
+        38,
+        31
+      ],
+      "eta": {
+        "prior": {
+          "bias": 0.00048477543724529456,
+          "rmse": 0.3439726703476725,
+          "coverage": {
+            "count": 288,
+            "n": 300,
+            "rate": 0.96,
+            "lower": 0.9313957879613609,
+            "upper": 0.9769726785120573
+          },
+          "meanIntervalWidth": 1.3484799999999961
+        },
+        "posterior": {
+          "bias": -0.004208696974401732,
+          "rmse": 0.32290046880283724,
+          "coverage": {
+            "count": 287,
+            "n": 300,
+            "rate": 0.9566666666666667,
+            "lower": 0.9272825343659896,
+            "upper": 0.9745035519155925
+          },
+          "meanIntervalWidth": 1.2848629333333328
+        }
+      },
+      "heldOutLatent": {
+        "prior": {
+          "bias": -0.0000010296207481712514,
+          "rmse": 0.0003644152036664797,
+          "coverage": {
+            "count": 288,
+            "n": 300,
+            "rate": 0.96,
+            "lower": 0.9313957879613609,
+            "upper": 0.9769726785120573
+          }
+        },
+        "posterior": {
+          "bias": 0.000003889473643589148,
+          "rmse": 0.00034188218020644943,
+          "coverage": {
+            "count": 287,
+            "n": 300,
+            "rate": 0.9566666666666667,
+            "lower": 0.9272825343659896,
+            "upper": 0.9745035519155925
+          }
+        }
+      },
+      "heldOutObservation": {
+        "prior": {
+          "bias": -0.00001885365102986064,
+          "rmse": 0.0008009814259233968,
+          "coverage": {
+            "count": 288,
+            "n": 300,
+            "rate": 0.96,
+            "lower": 0.9313957879613609,
+            "upper": 0.9769726785120573
+          }
+        },
+        "posterior": {
+          "bias": -0.000013934556638100209,
+          "rmse": 0.0007953215300063811,
+          "coverage": {
+            "count": 288,
+            "n": 300,
+            "rate": 0.96,
+            "lower": 0.9313957879613609,
+            "upper": 0.9769726785120573
+          }
+        }
+      }
+    }
+  ],
+  "sensitivity": {
+    "prior": [
+      {
+        "id": "reference",
+        "results": [
+          {
+            "convention": "eta-sd",
+            "etaSD": 0.344,
+            "eta": {
+              "mean": 0.0025967818658076576,
+              "sd": 0.31728937816242103,
+              "median": 0.013760000000000317,
+              "lower95": -0.6398399999999997,
+              "upper95": 0.5916800000000002
+            },
+            "heldOut": {
+              "mean": 0.001175814133771046,
+              "sd": 0.0005078705410561065,
+              "lower95": 0.00029930343504852705,
+              "median": 0.0011348617716335804,
+              "upper95": 0.0022786305001398968
+            }
+          },
+          {
+            "convention": "lognormal-cv",
+            "etaSD": 0.334427669688735,
+            "eta": {
+              "mean": 0.0037089627910370892,
+              "sd": 0.3100031897487111,
+              "median": 0.01337710678754971,
+              "lower95": -0.622035465621047,
+              "upper95": 0.581904145258399
+            },
+            "heldOut": {
+              "mean": 0.0011754482591544077,
+              "sd": 0.0005047728670294647,
+              "lower95": 0.0003006814381800654,
+              "median": 0.0011358542045357021,
+              "upper95": 0.0022690171734649133
+            }
+          }
+        ]
+      },
+      {
+        "id": "lowerClearance",
+        "results": [
+          {
+            "convention": "eta-sd",
+            "etaSD": 0.344,
+            "eta": {
+              "mean": 0.03918321193326304,
+              "sd": 0.33319679899031657,
+              "median": 0.04816000000000019,
+              "lower95": -0.6260800000000001,
+              "upper95": 0.6742400000000003
+            },
+            "heldOut": {
+              "mean": 0.0018468790689079788,
+              "sd": 0.0007725097564250845,
+              "lower95": 0.0004801494005784863,
+              "median": 0.0017961081707433772,
+              "upper95": 0.00349448190603251
+            }
+          },
+          {
+            "convention": "lognormal-cv",
+            "etaSD": 0.334427669688735,
+            "eta": {
+              "mean": 0.03802683023772414,
+              "sd": 0.3248876447116129,
+              "median": 0.040131320362648534,
+              "lower95": -0.6086583588334978,
+              "upper95": 0.6554782325899209
+            },
+            "heldOut": {
+              "mean": 0.0018492181034891317,
+              "sd": 0.0007689858376491374,
+              "lower95": 0.0004831344048597436,
+              "median": 0.001800357825294494,
+              "upper95": 0.0034854667903119274
+            }
+          }
+        ]
+      }
+    ],
+    "structural": [
+      {
+        "crcl": 15,
+        "weight": 70,
+        "amiodarone": false,
+        "hirai": {
+          "modelId": "hirai-2022-fixed-effects",
+          "clOverF": 3.5119400444169764,
+          "crclCapped": false,
+          "supportsConcentrationTime": true
+        },
+        "komatsu": {
+          "modelId": "komatsu-2015-fixed-effects",
+          "clOverF": 3.5882959999999997,
+          "intercept": 1.21,
+          "linearTerm": 0.7979999999999999,
+          "interactionFactor": 1.787,
+          "amd": 1,
+          "supportsConcentrationTime": false
+        },
+        "clearanceRatioKomatsuToHirai": 1.0217418163799261
+      },
+      {
+        "crcl": 30,
+        "weight": 70,
+        "amiodarone": false,
+        "hirai": {
+          "modelId": "hirai-2022-fixed-effects",
+          "clOverF": 4.666264916974309,
+          "crclCapped": false,
+          "supportsConcentrationTime": true
+        },
+        "komatsu": {
+          "modelId": "komatsu-2015-fixed-effects",
+          "clOverF": 5.014322,
+          "intercept": 1.21,
+          "linearTerm": 1.5959999999999999,
+          "interactionFactor": 1.787,
+          "amd": 1,
+          "supportsConcentrationTime": false
+        },
+        "clearanceRatioKomatsuToHirai": 1.0745900820503302
+      },
+      {
+        "crcl": 60,
+        "weight": 70,
+        "amiodarone": false,
+        "hirai": {
+          "modelId": "hirai-2022-fixed-effects",
+          "clOverF": 6.2,
+          "crclCapped": false,
+          "supportsConcentrationTime": true
+        },
+        "komatsu": {
+          "modelId": "komatsu-2015-fixed-effects",
+          "clOverF": 7.866373999999999,
+          "intercept": 1.21,
+          "linearTerm": 3.1919999999999997,
+          "interactionFactor": 1.787,
+          "amd": 1,
+          "supportsConcentrationTime": false
+        },
+        "clearanceRatioKomatsuToHirai": 1.2687699999999997
+      },
+      {
+        "crcl": 90,
+        "weight": 70,
+        "amiodarone": false,
+        "hirai": {
+          "modelId": "hirai-2022-fixed-effects",
+          "clOverF": 7.32131521764532,
+          "crclCapped": false,
+          "supportsConcentrationTime": true
+        },
+        "komatsu": {
+          "modelId": "komatsu-2015-fixed-effects",
+          "clOverF": 10.718426,
+          "intercept": 1.21,
+          "linearTerm": 4.787999999999999,
+          "interactionFactor": 1.787,
+          "amd": 1,
+          "supportsConcentrationTime": false
+        },
+        "clearanceRatioKomatsuToHirai": 1.4640028029618506
+      },
+      {
+        "crcl": 120,
+        "weight": 70,
+        "amiodarone": false,
+        "hirai": {
+          "modelId": "hirai-2022-fixed-effects",
+          "clOverF": 8.237852047398372,
+          "crclCapped": false,
+          "supportsConcentrationTime": true
+        },
+        "komatsu": {
+          "modelId": "komatsu-2015-fixed-effects",
+          "clOverF": 13.570477999999998,
+          "intercept": 1.21,
+          "linearTerm": 6.3839999999999995,
+          "interactionFactor": 1.787,
+          "amd": 1,
+          "supportsConcentrationTime": false
+        },
+        "clearanceRatioKomatsuToHirai": 1.6473320863156002
+      },
+      {
+        "crcl": 15,
+        "weight": 70,
+        "amiodarone": true,
+        "hirai": {
+          "modelId": "hirai-2022-fixed-effects",
+          "clOverF": 2.669074433756902,
+          "crclCapped": false,
+          "supportsConcentrationTime": true
+        },
+        "komatsu": {
+          "modelId": "komatsu-2015-fixed-effects",
+          "clOverF": 2.008,
+          "intercept": 1.21,
+          "linearTerm": 0.7979999999999999,
+          "interactionFactor": 1,
+          "amd": 0,
+          "supportsConcentrationTime": false
+        },
+        "clearanceRatioKomatsuToHirai": 0.7523207200983169
+      },
+      {
+        "crcl": 30,
+        "weight": 70,
+        "amiodarone": true,
+        "hirai": {
+          "modelId": "hirai-2022-fixed-effects",
+          "clOverF": 3.5463613369004747,
+          "crclCapped": false,
+          "supportsConcentrationTime": true
+        },
+        "komatsu": {
+          "modelId": "komatsu-2015-fixed-effects",
+          "clOverF": 2.806,
+          "intercept": 1.21,
+          "linearTerm": 1.5959999999999999,
+          "interactionFactor": 1,
+          "amd": 0,
+          "supportsConcentrationTime": false
+        },
+        "clearanceRatioKomatsuToHirai": 0.791233530211123
+      },
+      {
+        "crcl": 60,
+        "weight": 70,
+        "amiodarone": true,
+        "hirai": {
+          "modelId": "hirai-2022-fixed-effects",
+          "clOverF": 4.712000000000001,
+          "crclCapped": false,
+          "supportsConcentrationTime": true
+        },
+        "komatsu": {
+          "modelId": "komatsu-2015-fixed-effects",
+          "clOverF": 4.401999999999999,
+          "intercept": 1.21,
+          "linearTerm": 3.1919999999999997,
+          "interactionFactor": 1,
+          "amd": 0,
+          "supportsConcentrationTime": false
+        },
+        "clearanceRatioKomatsuToHirai": 0.9342105263157892
+      },
+      {
+        "crcl": 90,
+        "weight": 70,
+        "amiodarone": true,
+        "hirai": {
+          "modelId": "hirai-2022-fixed-effects",
+          "clOverF": 5.564199565410443,
+          "crclCapped": false,
+          "supportsConcentrationTime": true
+        },
+        "komatsu": {
+          "modelId": "komatsu-2015-fixed-effects",
+          "clOverF": 5.997999999999999,
+          "intercept": 1.21,
+          "linearTerm": 4.787999999999999,
+          "interactionFactor": 1,
+          "amd": 0,
+          "supportsConcentrationTime": false
+        },
+        "clearanceRatioKomatsuToHirai": 1.0779627742481155
+      },
+      {
+        "crcl": 120,
+        "weight": 70,
+        "amiodarone": true,
+        "hirai": {
+          "modelId": "hirai-2022-fixed-effects",
+          "clOverF": 6.2607675560227625,
+          "crclCapped": false,
+          "supportsConcentrationTime": true
+        },
+        "komatsu": {
+          "modelId": "komatsu-2015-fixed-effects",
+          "clOverF": 7.593999999999999,
+          "intercept": 1.21,
+          "linearTerm": 6.3839999999999995,
+          "interactionFactor": 1,
+          "amd": 0,
+          "supportsConcentrationTime": false
+        },
+        "clearanceRatioKomatsuToHirai": 1.2129503183191472
+      }
+    ]
+  }
+}

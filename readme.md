@@ -20,7 +20,7 @@ Research and education only. See [research scope and release gates](docs/researc
 | Komatsu 2015 | Published apparent-clearance comparator only |
 | Published variability | Study-specific clearance IIV and proportional Gaussian observation model; explicit scale assumptions |
 | Bayesian inference and posterior predictive distributions | Deterministic quadrature on predefined synthetic fixtures; repeated-sampling validation pending |
-| Repeated synthetic calibration | Reproducible held-out experiment harness; results to be reviewed |
+| Repeated synthetic calibration | 600 same-model synthetic experiments; [results](docs/synthetic-calibration.md#executed-results-600-synthetic-experiments); no external validation |
 | Research-only interface | Development pending |
 
 ## Source and verification
