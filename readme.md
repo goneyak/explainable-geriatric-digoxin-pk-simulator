@@ -78,6 +78,8 @@ Event-aware matrix-exponential solver replacing forward Euler; exact dose and ob
 
 `src/models/hirai-2022.mjs` implements the published fixed-effects apparent oral PK model from Hirai et al. (2022), with an analytic unit-input response. See [model selection and evidence](docs/published-model-comparison.md). It is not yet connected to the public UI or regimen comparison; no clinical validation is claimed.
 
+The Komatsu (2015) apparent-clearance comparator and a shared fixed-effects comparison module are available under `src/models/`. Komatsu does not provide concentration-time predictions. See the model comparison document for differing amiodarone coding and scope.
+
 ## Tech Stack
 
 - HTML5
