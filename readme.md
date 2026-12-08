@@ -125,6 +125,8 @@ See also [numerical solver audit](docs/numerical-solver-audit.md) for independen
 
 See also [Monte Carlo uncertainty audit](docs/monte-carlo-audit.md) for stochastic assumptions, sampling precision and verification limits.
 
+See also [Bayesian MAP and TDM audit](docs/bayesian-map-audit.md) for the objective, independent grid comparison and identifiability limitations.
+
 ## Limitations
 
 This is a research and portfolio prototype, not a validated clinical device.

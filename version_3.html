@@ -268,7 +268,7 @@
         </table>
         <p><b>Residual error:</b> proportional, σ²&thinsp;=&thinsp;0.04 (~20 % CV, log-domain).</p>
         <p><b>Bayesian MAP:</b> coarse-to-fine coordinate grid search on η<sub>CL</sub> (and η<sub>V1</sub> if ≥ 2 TDM points).
-          Prior: log-normal IIV. Likelihood: proportional error.</p>
+          Prior: Gaussian eta effects (log-normal parameters). Likelihood: Gaussian log-concentration errors. Two observations do not establish parameter identifiability; no posterior uncertainty is estimated.</p>
         <p><b>Monte Carlo:</b> 1000 virtual patients with IIV on CL, V1, V2, Q. Pointwise central 90 % interval = 5th–95th percentile; IIV only, not residual observation error or a simultaneous trajectory band. The model-based event fractions have Monte Carlo sampling error and are not calibrated clinical probabilities.</p>
         <p><b>DDI Education:</b> Amiodarone (CL×0.75), Verapamil (CL×0.70), Quinidine (CL×0.50) — simplified P-gp-inhibition models.</p>
         <p><b>Parameter provenance:</b> Broadly literature-informed magnitudes; the exact compartment parameters, covariate exponents, DDI multipliers and variances are unvalidated educational assumptions. CL scales with both CrCl (which contains weight) and an additional weight term, and has no explicit nonrenal component. V1 + V2 is not interchangeable with labeled apparent Vd. F is fixed.</p>
