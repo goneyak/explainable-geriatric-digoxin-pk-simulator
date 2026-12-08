@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digoxin Precision Pharmacology Lab</title>
+<meta name="description" content="Published pharmacokinetic models, synthetic Bayesian inference and uncertainty research.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to research content</a>
+<header class="site-header"><div class="shell header-inner">
+  <div><p class="eyebrow">PHARMACOMETRIC RESEARCH / 01</p><a class="brand" href="./index.html">Digoxin Precision Pharmacology Lab</a></div>
+  <a class="source" href="https://github.com/goneyak/explainable-geriatric-digoxin-pk-simulator">Source &amp; methods</a>
+</div></header>
+<main id="main" class="shell">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow">MODEL-INFORMED PRECISION PHARMACOLOGY</p>
+    <h1 id="hero-title">Explore how models shape uncertainty.</h1>
+    <p class="lede">Compare published PK models, update a clearance distribution with invented observations, and examine the limits of synthetic validation.</p>
+    <p class="notice"><strong>Research only.</strong> All experiments are synthetic unit-input fixtures. Not for patient care, prescribing, dose selection or clinical risk prediction. Do not enter real patient data.</p>
+  </section>
+  <div class="workspace">
+    <aside class="controls" aria-labelledby="settings-title">
+      <p class="eyebrow">EXPERIMENT SETTINGS</p><h2 id="settings-title">Synthetic experiment</h2>
+      <label for="scenario">Predefined scenario</label>
+      <select id="scenario"><option value="reference">Reference</option><option value="lowerClearance">Lower-clearance scenario</option></select>
+      <label for="count">Observations used in fit</label>
+      <select id="count"><option value="0">0 — prior only</option><option value="1">1 — 8 hours</option><option value="2" selected>2 — 8 &amp; 24 hours</option></select>
+      <label for="convention">IIV interpretation</label>
+      <select id="convention"><option value="eta-sd">Reported omega as eta SD</option><option value="lognormal-cv">Reported omega as lognormal CV</option></select>
+      <p class="muted small">The 48-hour observation is always held out. IIV scale is ambiguous in the source; these are explicit alternative assumptions.</p>
+      <div id="fixture" class="fixture"></div>
+      <p class="small muted">No custom inputs, patient records, uploads or regimen search.</p>
+    </aside>
+    <div class="analysis">
+      <nav class="section-nav" aria-label="Research sections">
+        <button type="button" data-section="population" aria-pressed="true">Population PK</button>
+        <button type="button" data-section="comparison" aria-pressed="false">Model comparison</button>
+        <button type="button" data-section="bayesian" aria-pressed="false">Bayesian inference</button>
+        <button type="button" data-section="uncertainty" aria-pressed="false">Uncertainty</button>
+        <button type="button" data-section="validation" aria-pressed="false">Validation</button>
+      </nav>
+      <p id="status" role="status" class="sr-only"></p>
+      <section id="panel" class="panel" aria-labelledby="section-title" aria-busy="true"><h2 id="section-title">Population PK</h2><p>Loading research modules…</p></section>
+      <noscript><p class="notice">JavaScript is required to compute and display these synthetic experiments.</p></noscript>
+    </div>
+  </div>
+  <footer><p>Published model coefficients are treated as fixed. Software verification and same-model synthetic calibration do not establish external clinical validity. Early distribution is not established by late-concentration data.</p><p>Hirai 2022 · Komatsu 2015 · Transparent assumptions · Reproducible experiments</p></footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body></html>
