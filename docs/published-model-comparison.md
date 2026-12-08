@@ -48,3 +48,8 @@ The intercept is an empirical regression coefficient, not a separately identifie
 `src/models/compare-published.mjs` compares apparent CL/F under the same explicit covariates, without ranking models or averaging them. The two models differ in study populations, covariate effects and observation models. Their difference is structural model sensitivity, not a confidence interval or proof of superiority. Study-specific variability and independent predictive validation remain unimplemented. No real patient data or regimen recommendations are included.
 
 Seven new tests verify the affine equation, indicator coding, model-specific cap behavior, input validation and comparison contract. Original Hirai, v3/v4 simulator and default entrypoint are unchanged.
+
+
+## Subsequent development
+
+See [published variability](published-variability.md) for the implemented observation law and explicitly qualified IIV scales. See [research scope](research-scope.md) for the revised deployment and validation boundary; prior sections describe the historical fixed-effect implementation.
