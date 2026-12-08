@@ -74,6 +74,10 @@ coarse-to-fine Bayesian MAP fitting, stronger mobile responsiveness, and a more 
 
 Event-aware matrix-exponential solver replacing forward Euler; exact dose and observation timing, common sampling grid, and strict interpolation bounds. See [numerical upgrade](docs/v4-solver-upgrade.md). Historical v3 remains the default demo until further verification.
 
+### Published model reference module (research only)
+
+`src/models/hirai-2022.mjs` implements the published fixed-effects apparent oral PK model from Hirai et al. (2022), with an analytic unit-input response. See [model selection and evidence](docs/published-model-comparison.md). It is not yet connected to the public UI or regimen comparison; no clinical validation is claimed.
+
 ## Tech Stack
 
 - HTML5
