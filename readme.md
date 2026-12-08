@@ -19,9 +19,9 @@ Research and education only. See [research scope and release gates](docs/researc
 | Hirai 2022 | Published fixed-effect oral one-compartment comparator |
 | Komatsu 2015 | Published apparent-clearance comparator only |
 | Published variability | Study-specific clearance IIV and proportional Gaussian observation model; explicit scale assumptions |
-| Bayesian inference and posterior predictive distributions | Deterministic quadrature on predefined synthetic fixtures; repeated-sampling validation pending |
+| Bayesian inference and posterior predictive distributions | Deterministic quadrature on predefined synthetic fixtures; same-model calibration documented |
 | Repeated synthetic calibration | 600 same-model synthetic experiments; [results](docs/synthetic-calibration.md#executed-results-600-synthetic-experiments); no external validation |
-| Research-only interface | Development pending |
+| Research-only interface | Candidate in lab/; browser and release checks required before public promotion |
 
 ## Source and verification
 
@@ -42,6 +42,7 @@ Tests use invented mathematical fixtures and source-level execution. They do not
 - [Published variability and observation model](docs/published-variability.md)
 - [Synthetic Bayesian inference](docs/synthetic-bayesian-inference.md)
 - [Repeated synthetic calibration protocol](docs/synthetic-calibration.md)
+- [Research interface integration and local run instructions](docs/research-interface.md)
 - [Legacy model audit](docs/model-audit.md)
 - [PK equation and evidence audit](docs/pk-model-evidence.md)
 - [Numerical solver audit](docs/numerical-solver-audit.md)
