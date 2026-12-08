@@ -123,6 +123,8 @@ Run `node --test tests/*.test.mjs` with Node.js 22. Tests exercise the existing 
 
 See also [numerical solver audit](docs/numerical-solver-audit.md) for independent reference comparisons and deferred numerical corrections.
 
+See also [Monte Carlo uncertainty audit](docs/monte-carlo-audit.md) for stochastic assumptions, sampling precision and verification limits.
+
 ## Limitations
 
 This is a research and portfolio prototype, not a validated clinical device.
