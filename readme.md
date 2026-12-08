@@ -70,6 +70,10 @@ coarse-to-fine Bayesian MAP fitting, stronger mobile responsiveness, and a more 
 
 ---
 
+### `version_4.html` (development candidate)
+
+Event-aware matrix-exponential solver replacing forward Euler; exact dose and observation timing, common sampling grid, and strict interpolation bounds. See [numerical upgrade](docs/v4-solver-upgrade.md). Historical v3 remains the default demo until further verification.
+
 ## Tech Stack
 
 - HTML5
