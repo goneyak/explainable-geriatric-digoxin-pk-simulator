@@ -4,6 +4,18 @@
 
 This project investigates how pharmacokinetic model structure, covariates and simulated therapeutic drug monitoring (TDM) observations affect exposure predictions and uncertainty. It does not recommend doses, assess clinical toxicity, collect patient information or support clinical decisions.
 
+## What the simulation shows
+
+Across 600 synthetic experiments (300 per covariate scenario), Bayesian updating with two simulated TDM observations reduced estimation error while retaining approximately nominal interval coverage.
+
+| Same-model simulation metric | Reference | Lower clearance |
+| --- | ---: | ---: |
+| Posterior clearance random-effect (eta) RMSE reduction | 4.56% | 6.13% |
+| Posterior eta 95% interval coverage | 283/300 (94.33%) | 287/300 (95.67%) |
+| Held-out noisy-observation 95% predictive interval coverage | 288/300 (96.00%) | 288/300 (96.00%) |
+
+The error reduction is relative to the prior estimate. The 48-hour latent value and noisy observation were held out of inference. These are **same-model simulation diagnostics**, not clinical predictive accuracy, external validation or a formal calibration guarantee. See the [experiment protocol and results](docs/synthetic-calibration.md#executed-results-600-synthetic-experiments) and [archived JSON](results/synthetic-calibration-v1.json).
+
 ## Intended use and boundary
 
 Research and education only. See [research scope and release gates](docs/research-scope.md). No external clinical validation has been performed; numerical verification and synthetic experiments are not clinical validation.
