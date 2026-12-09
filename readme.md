@@ -2,7 +2,7 @@
 
 **Research prototype for model-informed precision pharmacology using synthetic scenarios.**
 
-This project investigates how pharmacokinetic model structure, covariates and simulated therapeutic drug monitoring (TDM) observations affect exposure predictions and uncertainty. It does not recommend doses, assess clinical toxicity, collect patient information or support clinical decisions.
+How much can a small number of concentration observations tell us about drug exposure, and which uncertainty remains? This research lab uses digoxin to explore the interaction of published pharmacokinetic models, clearance covariates and Bayesian updating with simulated therapeutic drug monitoring (TDM) data. It is for research and education, not patient-specific dosing or clinical decisions.
 
 ## What the simulation shows
 
@@ -16,11 +16,17 @@ Across 600 synthetic experiments (300 per covariate scenario), Bayesian updating
 
 The error reduction is relative to the prior estimate. The 48-hour latent value and noisy observation were held out of inference. These are **same-model simulation diagnostics**, not clinical predictive accuracy, external validation or a formal calibration guarantee. See the [experiment protocol and results](docs/synthetic-calibration.md#executed-results-600-synthetic-experiments) and [archived JSON](results/synthetic-calibration-v1.json).
 
-## Intended use and boundary
+## Why the models are designed this way
 
-Research and education only. See [research scope and release gates](docs/research-scope.md). No external clinical validation has been performed; numerical verification and synthetic experiments are not clinical validation.
+**Preserve what each publication actually estimates.** Hirai (2022) supplies the dynamic oral one-compartment model; Komatsu (2015) is used only to compare apparent clearance. The latter is not extrapolated into a concentration-time model. [Published model comparison](docs/published-model-comparison.md).
 
-[Research landing page](https://goneyak.github.io/explainable-geriatric-digoxin-pk-simulator/). The v1.0 release candidate adds a link to the research lab after the release checks pass. Historical simulators are retained in source control for reproducibility, not deployed as the product.
+**Distinguish parameter uncertainty from observation noise.** Deterministic one-dimensional quadrature estimates the posterior clearance random effect under explicit prior and observation-error assumptions. Credible intervals, latent concentration intervals and noisy predictive intervals are reported separately. [Inference and variability](docs/synthetic-bayesian-inference.md).
+
+**Test inference rather than just plot a curve.** The first two simulated observations inform the posterior; the 48-hour observation is held out. The same-model experiments measure interval coverage and error, and the release checks reproduce the archived JSON. [Calibration protocol](docs/synthetic-calibration.md).
+
+[Research landing page](https://goneyak.github.io/explainable-geriatric-digoxin-pk-simulator/) · [Model card](docs/model-card.md) · [Research scope](docs/research-scope.md)
+
+Historical simulators are retained in source control; the public site is built from an allowlist of research-only files.
 
 ## Implemented research components
 
@@ -47,21 +53,12 @@ node --test tests/*.test.mjs
 
 Tests use invented mathematical fixtures and source-level execution. They do not establish clinical accuracy or external validity.
 
-## Technical documentation
+## Research scope and further reading
 
-- [Scope and release gates](docs/research-scope.md)
-- [Model card](docs/model-card.md)
-- [Release verification](docs/release-verification.md)
-- [Published model comparison](docs/published-model-comparison.md)
-- [Published variability and observation model](docs/published-variability.md)
-- [Synthetic Bayesian inference](docs/synthetic-bayesian-inference.md)
-- [Repeated synthetic calibration protocol](docs/synthetic-calibration.md)
-- [Research interface integration and local run instructions](docs/research-interface.md)
-- [Legacy model audit](docs/model-audit.md)
-- [PK equation and evidence audit](docs/pk-model-evidence.md)
-- [Numerical solver audit](docs/numerical-solver-audit.md)
-- [Monte Carlo audit](docs/monte-carlo-audit.md)
-- [Bayesian MAP audit](docs/bayesian-map-audit.md)
-- [v4 solver upgrade](docs/v4-solver-upgrade.md)
+No real patient data is included or requested. The inference and data-generating models share assumptions; structural misspecification, fixed-effect uncertainty and external clinical validation have not been evaluated. The lab does not assess toxicity, recommend doses or establish clinical accuracy. Historical source remains accessible but is not for patient care.
 
-No real patient data is included or requested. The source repository remains public; historical source can still be accessed and should not be used for patient care.
+- [Model card](docs/model-card.md) — assumptions, provenance and limitations
+- [Research interface](docs/research-interface.md) — five-view lab and local instructions
+- [Published variability](docs/published-variability.md) — IIV scale and observation error
+- [Release verification](docs/release-verification.md) — regression, reproduction and browser checks
+- [Technical notes and historical audits](docs/) — complete model and numerical audit history
