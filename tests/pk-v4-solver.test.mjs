@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 function context(name){
-  const html=readFileSync(new URL('../'+name,import.meta.url),'utf8');
+  const html=readFileSync(new URL('../archive/'+name,import.meta.url),'utf8');
   const c=vm.createContext({window:{addEventListener(){}}});
   vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],c);
   return code=>vm.runInContext(code,c);

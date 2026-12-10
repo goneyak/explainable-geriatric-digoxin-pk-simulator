@@ -21,8 +21,8 @@ try{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   const base='http://127.0.0.1:'+server.address().port+'/research/';
   await page.goto(base+'index.html');
-  assert.equal((await page.request.get(base+'version_3.html')).status(),404);
-  assert.equal((await page.request.get(base+'version_4.html')).status(),404);
+  assert.equal((await page.request.get(base+'archive/version_3.html')).status(),404);
+  assert.equal((await page.request.get(base+'archive/version_4.html')).status(),404);
   await page.getByRole('link',{name:'Open the research lab'}).click();
   const ready=()=>page.locator('#panel[aria-busy="false"]').waitFor();
   await ready();assert.equal(await page.locator('#section-title').textContent(),'Population PK');
