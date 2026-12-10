@@ -47,7 +47,7 @@ test('unit response agrees with Bateman equation and equal-rate limit',()=>{
 });
 
 test('v4 numerical engine matches independent one-compartment reference under apparent normalization',()=>{
-  const html=readFileSync(new URL('../version_4.html',import.meta.url),'utf8');
+  const html=readFileSync(new URL('../archive/version_4.html',import.meta.url),'utf8');
   const context=vm.createContext({window:{addEventListener(){}}});
   vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
   const p=hiraiParameters(fixture);

@@ -1,4 +1,4 @@
-# Model card — Digoxin Precision Pharmacology Lab (research v1.0 candidate)
+# Model card — Digoxin PK Simulator (research v1.0 candidate)
 
 ## Intended use
 Education and research on model structure, clearance covariates, Bayesian inference, and uncertainty in invented unit-input experiments. No patient-specific dosing, diagnosis, clinical toxicity estimates, actual patient records or clinical decisions. Public interface uses closed predefined scenarios only.

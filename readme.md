@@ -1,8 +1,12 @@
-# Explainable Digoxin MIPD Research Platform
+# Digoxin PK Simulator
 
 **Research prototype for model-informed precision pharmacology using synthetic scenarios.**
 
-How much can a small number of concentration observations tell us about drug exposure, and which uncertainty remains? This research lab uses digoxin to explore the interaction of published pharmacokinetic models, clearance covariates and Bayesian updating with simulated therapeutic drug monitoring (TDM) data. It is for research and education, not patient-specific dosing or clinical decisions.
+How much can a small number of concentration observations tell us about drug exposure, and which uncertainty remains? This research lab uses digoxin to explore model-informed precision dosing (MIPD): how published pharmacokinetic models, clearance covariates and Bayesian updating interact with simulated therapeutic drug monitoring (TDM) data. It is for research and education, not patient-specific dosing or clinical decisions.
+
+[![Research lab — posterior predictive intervals after two simulated TDM observations](docs/images/predictive-uncertainty.png)](https://goneyak.github.io/explainable-geriatric-digoxin-pk-simulator/lab/)
+
+*Research lab, Uncertainty view: the teal band is the model-concentration interval and the gray band adds measurement error. [Open the lab](https://goneyak.github.io/explainable-geriatric-digoxin-pk-simulator/lab/).*
 
 ## What the simulation shows
 
@@ -26,7 +30,7 @@ The error reduction is relative to the prior estimate. The 48-hour latent value 
 
 [Research landing page](https://goneyak.github.io/explainable-geriatric-digoxin-pk-simulator/) · [Model card](docs/model-card.md) · [Research scope](docs/research-scope.md)
 
-Historical simulators are retained in source control; the public site is built from an allowlist of research-only files.
+Historical simulators (v1–v4) are retained in [`archive/`](archive/); the public site is built from an allowlist of research-only files.
 
 ## Implemented research components
 
