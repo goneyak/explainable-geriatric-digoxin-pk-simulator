@@ -1,8 +1,8 @@
 # Digoxin PK Simulator
 
-**Research prototype for model-informed precision pharmacology using synthetic scenarios.**
+**Interactive pharmacokinetic simulation · Bayesian inference · Exposure uncertainty**
 
-How much can a small number of concentration observations tell us about drug exposure, and which uncertainty remains? This research lab uses digoxin to explore model-informed precision dosing (MIPD): how published pharmacokinetic models, clearance covariates and Bayesian updating interact with simulated therapeutic drug monitoring (TDM) data. The interactive lab explores exposure and uncertainty through predefined synthetic scenarios.
+How much can a small number of concentration observations tell us about drug exposure, and which uncertainty remains? This research lab uses digoxin to explore model-informed precision dosing (MIPD): how published pharmacokinetic models, clearance covariates and Bayesian updating interact with simulated therapeutic drug monitoring (TDM) data.
 
 [![Research lab — posterior predictive intervals after two simulated TDM observations](docs/images/predictive-uncertainty.png)](https://goneyak.github.io/explainable-geriatric-digoxin-pk-simulator/lab/)
 
@@ -18,15 +18,15 @@ Across 600 synthetic experiments (300 per covariate scenario), Bayesian updating
 | Posterior eta 95% interval coverage | 283/300 (94.33%) | 287/300 (95.67%) |
 | Held-out noisy-observation 95% predictive interval coverage | 288/300 (96.00%) | 288/300 (96.00%) |
 
-The error reduction is relative to the prior estimate. The 48-hour latent value and noisy observation were held out of inference. These are **same-model simulation diagnostics**. See the [experiment protocol and results](docs/synthetic-calibration.md#executed-results-600-synthetic-experiments) and [archived JSON](results/synthetic-calibration-v1.json).
+The error reduction is relative to the prior estimate. The 48-hour latent value and noisy observation were held out of inference. See the [experiment protocol and results](docs/synthetic-calibration.md#executed-results-600-synthetic-experiments) and [archived JSON](results/synthetic-calibration-v1.json).
 
 ## Why the models are designed this way
 
-**Preserve what each publication actually estimates.** Hirai (2022) supplies the dynamic oral one-compartment model; Komatsu (2015) is used only to compare apparent clearance. The latter is not extrapolated into a concentration-time model. [Published model comparison](docs/published-model-comparison.md).
+**Published model comparison.** Hirai (2022) supplies the dynamic oral one-compartment model; Komatsu (2015) provides an apparent-clearance comparator. [Published model comparison](docs/published-model-comparison.md).
 
 **Distinguish parameter uncertainty from observation noise.** Deterministic one-dimensional quadrature estimates the posterior clearance random effect under explicit prior and observation-error assumptions. Credible intervals, latent concentration intervals and noisy predictive intervals are reported separately. [Inference and variability](docs/synthetic-bayesian-inference.md).
 
-**Test inference rather than just plot a curve.** The first two simulated observations inform the posterior; the 48-hour observation is held out. The same-model experiments measure interval coverage and error, and the release checks reproduce the archived JSON. [Calibration protocol](docs/synthetic-calibration.md).
+**Evaluate posterior inference.** Repeated synthetic experiments measure estimation error and predictive interval coverage. Release checks reproduce the archived results. [Calibration protocol](docs/synthetic-calibration.md).
 
 [Research landing page](https://goneyak.github.io/explainable-geriatric-digoxin-pk-simulator/) · [Model card](docs/model-card.md) · [Research scope](docs/research-scope.md)
 
@@ -36,14 +36,14 @@ Historical simulators (v1–v4) are retained in [`archive/`](archive/); the publ
 
 | Component | Status |
 | --- | --- |
-| Historical v1–v3 | Archived educational source; not intended for clinical use |
+| Historical v1–v3 | Archived educational simulators |
 | v4 numerical candidate | Event-aware matrix-exponential solver; analytic and numerical reference tests |
 | Hirai 2022 | Published fixed-effect oral one-compartment comparator |
 | Komatsu 2015 | Published apparent-clearance comparator only |
 | Published variability | Study-specific clearance IIV and proportional Gaussian observation model; explicit scale assumptions |
 | Bayesian inference and posterior predictive distributions | Deterministic quadrature on predefined synthetic fixtures; same-model calibration documented |
 | Repeated synthetic calibration | 600 same-model synthetic experiments; [results](docs/synthetic-calibration.md#executed-results-600-synthetic-experiments) |
-| Research-only interface | Five-view research lab with deployment checks |
+| Interactive research interface | Five-view research lab with deployment checks |
 
 ## Source and verification
 
