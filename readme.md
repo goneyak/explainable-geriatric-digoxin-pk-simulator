@@ -2,7 +2,7 @@
 
 **Research prototype for model-informed precision pharmacology using synthetic scenarios.**
 
-How much can a small number of concentration observations tell us about drug exposure, and which uncertainty remains? This research lab uses digoxin to explore model-informed precision dosing (MIPD): how published pharmacokinetic models, clearance covariates and Bayesian updating interact with simulated therapeutic drug monitoring (TDM) data. It is for research and education, not patient-specific dosing or clinical decisions.
+How much can a small number of concentration observations tell us about drug exposure, and which uncertainty remains? This research lab uses digoxin to explore model-informed precision dosing (MIPD): how published pharmacokinetic models, clearance covariates and Bayesian updating interact with simulated therapeutic drug monitoring (TDM) data. The interactive lab explores exposure and uncertainty through predefined synthetic scenarios.
 
 [![Research lab — posterior predictive intervals after two simulated TDM observations](docs/images/predictive-uncertainty.png)](https://goneyak.github.io/explainable-geriatric-digoxin-pk-simulator/lab/)
 
@@ -18,7 +18,7 @@ Across 600 synthetic experiments (300 per covariate scenario), Bayesian updating
 | Posterior eta 95% interval coverage | 283/300 (94.33%) | 287/300 (95.67%) |
 | Held-out noisy-observation 95% predictive interval coverage | 288/300 (96.00%) | 288/300 (96.00%) |
 
-The error reduction is relative to the prior estimate. The 48-hour latent value and noisy observation were held out of inference. These are **same-model simulation diagnostics**, not clinical predictive accuracy, external validation or a formal calibration guarantee. See the [experiment protocol and results](docs/synthetic-calibration.md#executed-results-600-synthetic-experiments) and [archived JSON](results/synthetic-calibration-v1.json).
+The error reduction is relative to the prior estimate. The 48-hour latent value and noisy observation were held out of inference. These are **same-model simulation diagnostics**. See the [experiment protocol and results](docs/synthetic-calibration.md#executed-results-600-synthetic-experiments) and [archived JSON](results/synthetic-calibration-v1.json).
 
 ## Why the models are designed this way
 
@@ -42,8 +42,8 @@ Historical simulators (v1–v4) are retained in [`archive/`](archive/); the publ
 | Komatsu 2015 | Published apparent-clearance comparator only |
 | Published variability | Study-specific clearance IIV and proportional Gaussian observation model; explicit scale assumptions |
 | Bayesian inference and posterior predictive distributions | Deterministic quadrature on predefined synthetic fixtures; same-model calibration documented |
-| Repeated synthetic calibration | 600 same-model synthetic experiments; [results](docs/synthetic-calibration.md#executed-results-600-synthetic-experiments); no external validation |
-| Research-only interface | Five-view research lab; gated deployment candidate |
+| Repeated synthetic calibration | 600 same-model synthetic experiments; [results](docs/synthetic-calibration.md#executed-results-600-synthetic-experiments) |
+| Research-only interface | Five-view research lab with deployment checks |
 
 ## Source and verification
 
@@ -55,11 +55,11 @@ cd explainable-geriatric-digoxin-pk-simulator
 node --test tests/*.test.mjs
 ```
 
-Tests use invented mathematical fixtures and source-level execution. They do not establish clinical accuracy or external validity.
+Tests cover mathematical reference cases, regression and reproducibility using synthetic fixtures.
 
 ## Research scope and further reading
 
-No real patient data is included or requested. The inference and data-generating models share assumptions; structural misspecification, fixed-effect uncertainty and external clinical validation have not been evaluated. The lab does not assess toxicity, recommend doses or establish clinical accuracy. Historical source remains accessible but is not for patient care.
+The lab uses synthetic scenarios for pharmacometric research and education. Inference and data generation share model assumptions; structural misspecification, fixed-effect uncertainty and external clinical validation remain open. The interface does not assess toxicity or recommend patient-specific doses.
 
 - [Model card](docs/model-card.md) — assumptions, provenance and limitations
 - [Research interface](docs/research-interface.md) — five-view lab and local instructions
