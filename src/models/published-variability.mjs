@@ -1,7 +1,7 @@
 /**
  * Published variability specifications for research fixtures only.
  * Hirai 2022 Table 3: omega CL/F 34.4%, multiplicative error 36.6%.
- * Komatsu 2015 Results/Table 3: CL IIV CV 32.2%, residual CV 25.5%.
+ * Komatsu 2015 Tables 3–4: reported 32.2% and 25.5%; final-model variances 0.104 and 0.065.
  * Keep reported scale separate from implementation convention.
  */
 export const VARIABILITY = Object.freeze({
@@ -14,7 +14,8 @@ export const VARIABILITY = Object.freeze({
   'komatsu-2015-fixed-effects': Object.freeze({
     doi: '10.1186/s40780-015-0023-6',
     reportedIivFraction: 0.322, reportedIivLabel: 'CV percent',
-    defaultConvention: 'lognormal-cv', residualSd: 0.255,
+    reportedEtaVariance: 0.104, reportedResidualVariance: 0.065,
+    defaultConvention: 'reported-variance', residualSd: Math.sqrt(0.065),
     randomEffects: Object.freeze(['clOverF']), residualType: 'normal-proportional',
   }),
 });
@@ -23,11 +24,14 @@ export function variabilitySpec(modelId, convention) {
   if (!Object.hasOwn(VARIABILITY, modelId)) throw new RangeError('Unknown published model');
   const source=VARIABILITY[modelId];
   const scale=convention ?? source.defaultConvention;
-  if (!['eta-sd','lognormal-cv'].includes(scale)) throw new RangeError('Unsupported IIV convention');
+  if (!['eta-sd','lognormal-cv','reported-variance'].includes(scale) ||
+      (scale === 'reported-variance' && !Number.isFinite(source.reportedEtaVariance)))
+    throw new RangeError('Unsupported IIV convention');
   const r=source.reportedIivFraction;
-  const etaVariance=scale==='eta-sd' ? r*r : Math.log1p(r*r);
+  const etaVariance=scale==='reported-variance' ? source.reportedEtaVariance :
+    scale==='eta-sd' ? r*r : Math.log1p(r*r);
   return Object.freeze({...source,modelId,convention:scale,etaVariance,
-    etaSd:Math.sqrt(etaVariance),residualVariance:source.residualSd**2,
+    etaSd:Math.sqrt(etaVariance),residualVariance:source.reportedResidualVariance ?? source.residualSd**2,
     impliedClearanceCV:Math.sqrt(Math.expm1(etaVariance))});
 }
 
